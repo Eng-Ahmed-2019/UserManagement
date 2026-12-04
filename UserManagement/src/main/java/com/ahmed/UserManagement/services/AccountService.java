@@ -115,8 +115,8 @@ public class AccountService {
 
         return new AccountResponseDTO(
                 account.getId(),
-                account.getAccountNumber(),
+                account.getCurrency(),
                 account.getBalance(),
-                account.getCurrency());
+                account.getAccountNumber());
     }
 }

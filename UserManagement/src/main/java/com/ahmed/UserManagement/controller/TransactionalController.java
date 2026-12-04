@@ -37,7 +37,7 @@ public class TransactionalController {
         return ResponseEntity.status(HttpStatus.OK).body(transactions);
     }
 
-    @GetMapping("/myTransactions")
+    @GetMapping("/getMyTransactions")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Page<TransactionResponseDto>> getMyAll(
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {

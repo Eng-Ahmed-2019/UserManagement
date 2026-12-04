@@ -34,7 +34,6 @@ public class UserController {
     }
 
     @GetMapping("/getAllUsers")
-    // @PreAuthorize("isAuthenticated()")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     public ResponseEntity<Page<UserResponseDto>> getAllUsers(
             @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC) Pageable pageable) {

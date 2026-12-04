@@ -12,25 +12,25 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface transRepository extends JpaRepository<Transaction, Long> {
 
-      @Query("SELECT t FROM Transaction t")
-      Page<Transaction> getAllTransactions(Pageable pageable);
+   @Query("SELECT t FROM Transaction t")
+   Page<Transaction> getAllTransactions(Pageable pageable);
 
-      @Query("""
-                  SELECT t
-                  FROM Transaction t
-                  WHERE t.sourceAccount.user.id = :userId
-                     OR t.destinationAccount.user.id = :userId
-                  """)
-      Page<Transaction> getMyAllTransactions(
-                  @Param("userId") Long userId,
-                  Pageable pageable);
+   @Query("""
+         SELECT t
+         FROM Transaction t
+         WHERE t.sourceAccount.user.id = :userId
+            OR t.destinationAccount.user.id = :userId
+         """)
+   Page<Transaction> getMyAllTransactions(
+         @Param("userId") Long userId,
+         Pageable pageable);
 
-      @Lock(LockModeType.PESSIMISTIC_WRITE)
-      @Query("""
-                  SELECT t
-                  FROM Transaction t
-                  WHERE t.id = :transactionId
-                  """)
-      Optional<Transaction> findByIdForUpdate(
-                  @Param("transactionId") Long transactionId);
+   @Lock(LockModeType.PESSIMISTIC_WRITE)
+   @Query("""
+         SELECT t
+         FROM Transaction t
+         WHERE t.id = :transactionId
+         """)
+   Optional<Transaction> findByIdForUpdate(
+         @Param("transactionId") Long transactionId);
 }

@@ -1,7 +1,6 @@
 package com.ahmed.UserManagement.services;
 
 import java.util.List;
-import java.time.Instant;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import com.ahmed.UserManagement.entities.Role;
@@ -83,7 +82,6 @@ public class UserService {
         AppUser user = new AppUser();
         user.setEmail(dto.getEmail());
         user.setEnabled(true);
-        user.setCreatedAt(Instant.now());
         user.setUserName(dto.getUserName());
         user.setFullName(dto.getFullName());
         user.setPassword(this.passwordEncoder.encode(dto.getPassword()));
@@ -118,7 +116,6 @@ public class UserService {
         }
 
         user.setEmail(dto.getEmail());
-        user.setUpdatedAt(Instant.now());
         user.setUserName(dto.getUserName());
         user.setFullName(dto.getFullName());
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
@@ -194,7 +191,8 @@ public class UserService {
                 user.getUserName(),
                 String.join(", ", oldRols),
                 String.join(", ", newRols),
-                ipAddress);
+                ipAddress,
+                "Role Changed");
 
         return "User roles changed successfully";
     }

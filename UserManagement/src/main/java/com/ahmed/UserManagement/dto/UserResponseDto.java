@@ -7,6 +7,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Getter
@@ -31,6 +32,7 @@ public class UserResponseDto {
     private boolean enabled;
 
     @JsonProperty
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-DD HH:mm:ss", timezone = "Africa/Cairo")
     private Instant createdAt;
 
     @JsonProperty

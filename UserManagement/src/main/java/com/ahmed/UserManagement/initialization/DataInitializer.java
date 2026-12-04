@@ -1,6 +1,5 @@
 package com.ahmed.UserManagement.initialization;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import com.ahmed.UserManagement.entities.Role;
 import org.springframework.stereotype.Component;
@@ -85,7 +84,6 @@ public class DataInitializer implements CommandLineRunner {
         user.setPassword(passwordEncoder.encode(password));
         user.setFullName(fullName);
         user.setEnabled(true);
-        user.setCreatedAt(Instant.now());
         user.setUser_roles(new ArrayList<>());
         user.setAccounts(new ArrayList<>());
 

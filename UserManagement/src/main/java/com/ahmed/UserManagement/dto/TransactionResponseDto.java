@@ -6,6 +6,7 @@ import java.time.Instant;
 import java.math.BigDecimal;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Getter
@@ -30,5 +31,6 @@ public class TransactionResponseDto {
     private String status;
 
     @JsonProperty
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-DD HH:mm:ss", timezone = "Africa/Cairo")
     private Instant createdAt;
 }

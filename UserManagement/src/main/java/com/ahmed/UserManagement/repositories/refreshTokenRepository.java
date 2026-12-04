@@ -9,8 +9,8 @@ public interface refreshTokenRepository extends JpaRepository<RefreshToken, Long
 
     @EntityGraph(attributePaths = {
             "user",
-            "user.user_Roles",
-            "user.user_Roles.roles"
+            "user.user_roles",
+            "user.user_roles.roles"
     })
     Optional<RefreshToken> findBytokenHash(String tokenHash);
 }

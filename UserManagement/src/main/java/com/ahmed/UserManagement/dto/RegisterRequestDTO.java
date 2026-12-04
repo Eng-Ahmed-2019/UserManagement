@@ -15,7 +15,6 @@ import jakarta.validation.constraints.NotBlank;
 public class RegisterRequestDTO {
 
     @NotBlank(message = "UserName is Required")
-    // @JsonProperty("user_name")
     @Size(min = 3, max = 50, message = "UserName must be (from 3 to 50) characters")
     private String username;
 

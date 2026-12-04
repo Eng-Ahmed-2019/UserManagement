@@ -1,7 +1,6 @@
 package com.ahmed.UserManagement.services;
 
 import java.util.List;
-import java.time.Instant;
 import java.util.ArrayList;
 import com.ahmed.UserManagement.entities.Role;
 import org.springframework.stereotype.Service;
@@ -13,7 +12,6 @@ import com.ahmed.UserManagement.dto.RegisterRequestDTO;
 import org.springframework.security.core.Authentication;
 import com.ahmed.UserManagement.repositories.roleRepository;
 import com.ahmed.UserManagement.repositories.userRepository;
-import com.ahmed.UserManagement.customDetails.CustomUserDetails;
 import org.springframework.transaction.annotation.Transactional;
 import com.ahmed.UserManagement.repositories.userRolesRepository;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -55,7 +53,7 @@ public class AuthService {
                 this.auditLogService = auditLogService;
         }
 
-        public AuthResponseDTO register(RegisterRequestDTO request) {
+        public String register(RegisterRequestDTO request) {
 
                 if (appUserRepository.existsByUserName(request.getUsername())) {
                         throw new IllegalArgumentException("Username already exists");
@@ -70,8 +68,6 @@ public class AuthService {
                 user.setPassword(passwordEncoder.encode(request.getPassword()));
                 user.setFullName(request.getFullname());
                 user.setEnabled(true);
-                // user.setCreatedAt(java.sql.Date.valueOf(LocalDate.now()));
-                user.setCreatedAt(Instant.now());
                 user.setUser_roles(new ArrayList<>());
                 user.setAccounts(new ArrayList<>());
                 AppUser savedUser = appUserRepository.save(user);
@@ -83,17 +79,7 @@ public class AuthService {
 
                 userRolesRepository.save(user_Roles);
 
-                UserDetails userDetails = CustomUserDetails.buildDetails(savedUser);
-
-                String accessToken = jwtService.generateAccessToken(userDetails);
-
-                String refreshToken = refreshTokenService.createRefreshToken(savedUser);
-
-                return new AuthResponseDTO(
-                                accessToken,
-                                refreshToken,
-                                savedUser.getUserName(),
-                                List.of(defaultRole.getName()));
+                return "Account registration successful";
         }
 
         public AuthResponseDTO login(LoginRequestDTO request, String ipAddress) {
@@ -137,9 +123,9 @@ public class AuthService {
                                 .toList();
 
                 return new AuthResponseDTO(
+                                user.getUserName(),
                                 accessToken,
                                 refreshToken,
-                                user.getUserName(),
                                 roles);
         }
 }

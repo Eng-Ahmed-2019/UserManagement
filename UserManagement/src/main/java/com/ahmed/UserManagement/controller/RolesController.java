@@ -8,6 +8,7 @@ import com.ahmed.UserManagement.services.RoleService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @RestController
 @RequestMapping("/api/roles")
@@ -20,6 +21,7 @@ public class RolesController {
     }
 
     @GetMapping("/getAllRoles")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<RoleResponseDto>> getAllRoles() {
         List<RoleResponseDto> response = this.roleService.getAllRoles();
 

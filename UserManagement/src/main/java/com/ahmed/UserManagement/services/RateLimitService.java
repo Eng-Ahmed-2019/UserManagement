@@ -32,7 +32,6 @@ public class RateLimitService {
                 key,
                 k -> new Bucket(now));
 
-        // Multi-Tasking
         synchronized (bucket) {
             if (now - bucket.windowStart >= WINDOW_MILLIS) {
                 bucket.windowStart = now;

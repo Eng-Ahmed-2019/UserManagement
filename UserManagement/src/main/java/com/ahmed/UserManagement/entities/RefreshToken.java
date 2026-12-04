@@ -44,8 +44,6 @@ public class RefreshToken {
     @Column(nullable = false)
     private Instant createdAt;
 
+    @Column(nullable = true)
     private Instant revokedAt;
-
-    @Column(length = 64)
-    private String replacedByTokenHash;
 }

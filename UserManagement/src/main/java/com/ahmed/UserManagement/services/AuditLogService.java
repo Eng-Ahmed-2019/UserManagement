@@ -40,7 +40,8 @@ public class AuditLogService {
             String targetUsername,
             String oldRoles,
             String newRoles,
-            String ipAddress) {
+            String ipAddress,
+            String details) {
 
         AuditLog log = new AuditLog();
         log.setEventType("ROLE_CHANGE");
@@ -51,6 +52,7 @@ public class AuditLogService {
         log.setOldRoles(oldRoles);
         log.setNewRoles(newRoles);
         log.setCreatedAt(Instant.now());
+        log.setDetails(details);
 
         auditLogRepository.save(log);
     }

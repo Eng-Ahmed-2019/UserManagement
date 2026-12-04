@@ -9,11 +9,13 @@ import jakarta.persistence.Index;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 
 @Getter
 @Setter
+@Entity
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "audit_logs", indexes = {
@@ -53,11 +55,4 @@ public class AuditLog {
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
-
-    // @PrePersist
-    // protected void onCreate() {
-    // if (createdAt == null) {
-    // createdAt = Instant.now();
-    // }
-    // }
 }

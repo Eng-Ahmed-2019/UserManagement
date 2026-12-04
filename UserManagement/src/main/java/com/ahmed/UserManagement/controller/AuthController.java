@@ -60,7 +60,7 @@ public class AuthController {
         }
 
         @PostMapping("/register")
-        public ResponseEntity<AuthResponseDTO> Register(
+        public ResponseEntity<String> Register(
                         @Valid @RequestBody RegisterRequestDTO dto,
                         HttpServletRequest request
 
@@ -74,7 +74,7 @@ public class AuthController {
                                         "Too many registration attempts. Try again later.");
                 }
 
-                AuthResponseDTO response = this.authService.register(dto);
+                String response = this.authService.register(dto);
 
                 return ResponseEntity.status(HttpStatus.CREATED).body(response);
         }
@@ -96,7 +96,8 @@ public class AuthController {
                                 .stream()
                                 .map(userRole -> userRole.getRoles().getName())
                                 .toList();
-                AuthResponseDTO response = new AuthResponseDTO(newAccessToken, newRefreshToken, user.getUserName(),
+                AuthResponseDTO response = new AuthResponseDTO(user.getUserName(),
+                                newAccessToken, newRefreshToken,
                                 roles);
 
                 return ResponseEntity.status(HttpStatus.OK).body(response);

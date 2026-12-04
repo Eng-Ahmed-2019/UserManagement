@@ -12,8 +12,10 @@ import lombok.AllArgsConstructor;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.UniqueConstraint;
@@ -63,4 +65,15 @@ public class AppUser {
 
         @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
         private List<Account> accounts = new ArrayList<>();
+
+        @PrePersist
+        protected void onCreate() {
+                createdAt = Instant.now();
+                updatedAt = Instant.now();
+        }
+
+        @PreUpdate
+        protected void onUpdate() {
+                updatedAt = Instant.now();
+        }
 }
