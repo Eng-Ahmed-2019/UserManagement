@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Pageable;
 import com.ahmed.UserManagement.entities.Account;
 import com.ahmed.UserManagement.entities.AppUser;
-import com.ahmed.UserManagement.dto.AccountRequestDTO;
 import com.ahmed.UserManagement.dto.AccountResponseDTO;
 import com.ahmed.UserManagement.repositories.userRepository;
 import com.ahmed.UserManagement.repositories.accountRepository;
@@ -32,37 +31,25 @@ public class AccountService {
         this.userRepository = userRepository;
     }
 
-    public AccountResponseDTO createAccount(AccountRequestDTO dto) {
+    public Account createAccountForUser(AppUser user, String currency, BigDecimal balance) {
 
-        String username = SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getName();
+        currency = currency.trim().toUpperCase();
 
-        AppUser user = userRepository.findByUserName(username)
-                .orElseThrow(() -> new IllegalArgumentException("User not found"));
-
-        String currency = dto.getCurrency()
-                .trim()
-                .toUpperCase();
-
-        if (accountRepository.existsByUserIdAndCurrency(
+        if (this.accountRepository.existsByUserIdAndCurrency(
                 user.getId(), currency)) {
-
             throw new IllegalArgumentException(
-                    "You already have an account with this currency");
+                    "User already has an account with this currency");
         }
 
         Account account = new Account();
-
         account.setAccountNumber(generateAccountNumber());
-        account.setBalance(BigDecimal.ZERO);
-        account.setCurrency(currency);
         account.setUser(user);
+        account.setCurrency(currency);
+        account.setBalance(balance);
 
-        Account savedAccount = accountRepository.save(account);
+        Account savedAccount = this.accountRepository.save(account);
 
-        return toResponseDTO(savedAccount);
+        return savedAccount;
     }
 
     @Transactional(readOnly = true)

@@ -32,6 +32,7 @@ public class AuthService {
         private final userRolesRepository userRolesRepository;
         private final RefreshTokenService refreshTokenService;
         private final AuditLogService auditLogService;
+        private final AccountService accountService;
 
         public AuthService(
                         userRepository appUserRepository,
@@ -41,7 +42,8 @@ public class AuthService {
                         roleRepository roleRepository,
                         userRolesRepository userRolesRepository,
                         RefreshTokenService refreshTokenService,
-                        AuditLogService auditLogService) {
+                        AuditLogService auditLogService,
+                        AccountService accountService) {
 
                 this.appUserRepository = appUserRepository;
                 this.passwordEncoder = passwordEncoder;
@@ -51,12 +53,17 @@ public class AuthService {
                 this.userRolesRepository = userRolesRepository;
                 this.refreshTokenService = refreshTokenService;
                 this.auditLogService = auditLogService;
+                this.accountService = accountService;
         }
 
         public String register(RegisterRequestDTO request) {
 
                 if (appUserRepository.existsByUserName(request.getUsername())) {
                         throw new IllegalArgumentException("Username already exists");
+                }
+
+                if (appUserRepository.existsByEmail(request.getEmail())) {
+                        throw new IllegalArgumentException("Email already exists");
                 }
 
                 Role defaultRole = roleRepository.findByname("ROLE_USER")
@@ -79,7 +86,10 @@ public class AuthService {
 
                 userRolesRepository.save(user_Roles);
 
-                return "Account registration successful";
+                accountService.createAccountForUser(
+                                savedUser, request.getCurrency(), request.getBalance());
+
+                return "User and Account registration successful";
         }
 
         public AuthResponseDTO login(LoginRequestDTO request, String ipAddress) {

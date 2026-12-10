@@ -1,6 +1,7 @@
 package com.ahmed.UserManagement.services;
 
 import java.util.List;
+import java.util.ArrayList;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import com.ahmed.UserManagement.entities.Role;
@@ -28,6 +29,7 @@ public class UserService {
     private final AuditLogService auditLogService;
     private final accountRepository accountRepository;
     private final userRolesRepository userRolesRepository;
+    private final AccountService accountService;
 
     public UserService(
             userRepository userRepository,
@@ -35,7 +37,8 @@ public class UserService {
             userRolesRepository userRolesRepository,
             PasswordEncoder passwordEncoder,
             accountRepository accountRepository,
-            AuditLogService auditLogService) {
+            AuditLogService auditLogService,
+            AccountService accountService) {
 
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
@@ -43,6 +46,7 @@ public class UserService {
         this.accountRepository = accountRepository;
         this.auditLogService = auditLogService;
         this.userRolesRepository = userRolesRepository;
+        this.accountService = accountService;
     }
 
     @Transactional(readOnly = true)
@@ -62,11 +66,19 @@ public class UserService {
 
     public UserResponseDto createUser(UserRequestDto dto) {
 
+        if (dto.getCurrency() == null || dto.getCurrency().isBlank()) {
+            throw new IllegalArgumentException("Currency is required");
+        }
+
         if (this.userRepository.existsByUserName(dto.getUserName())) {
             throw new IllegalArgumentException("This userName is exists, Try again!");
         }
         if (this.userRepository.existsByEmail(dto.getEmail())) {
             throw new IllegalArgumentException("This email is exists, Try again!");
+        }
+
+        if (dto.getRolesIDs() == null) {
+            throw new IllegalArgumentException("At least one role is required");
         }
 
         List<Long> roleIds = dto.getRolesIDs()
@@ -85,6 +97,8 @@ public class UserService {
         user.setUserName(dto.getUserName());
         user.setFullName(dto.getFullName());
         user.setPassword(this.passwordEncoder.encode(dto.getPassword()));
+        user.setAccounts(new ArrayList<>());
+        user.setUser_roles(new ArrayList<>());
 
         AppUser savedUser = this.userRepository.save(user);
 
@@ -97,6 +111,9 @@ public class UserService {
         this.userRolesRepository.saveAll(userRoles);
 
         savedUser.setUser_roles(userRoles);
+
+        this.accountService.createAccountForUser(savedUser,
+                dto.getCurrency(), dto.getBalance());
 
         return toRespnseDto(savedUser);
     }
@@ -146,6 +163,10 @@ public class UserService {
                 .orElseThrow(() -> {
                     throw new IllegalArgumentException("User not found");
                 });
+
+        if (dto.getRolesIDs() == null || dto.getRolesIDs().size() == 0) {
+            throw new IllegalArgumentException("At least one role is required");
+        }
 
         List<String> oldRols = user.getUser_roles()
                 .stream()

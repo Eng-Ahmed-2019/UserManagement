@@ -91,6 +91,10 @@ public class TransactionService {
                                 ? first
                                 : second;
 
+                if (!source.getCurrency().equals(destination.getCurrency())) {
+                        throw new IllegalArgumentException("Currency doesn't match");
+                }
+
                 if (!source.getUser().getId().equals(user.getId())) {
                         throw new ResponseStatusException(
                                         HttpStatus.FORBIDDEN,
